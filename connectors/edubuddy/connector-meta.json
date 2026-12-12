@@ -1,0 +1,18 @@
+{
+  "source": "niuta-learning-analytics",
+  "version": "0.1.0",
+  "name_zh": "纽塔学情数据服务（模拟）",
+  "name_en": "Niuta Learning Analytics (Demo)",
+  "description_zh": "查询模拟学情数据",
+  "description_en": "Query synthetic learning data",
+  "examples_zh": [
+    "查询模拟学生数学学情",
+    "查询模拟班级学情"
+  ],
+  "examples_en": [
+    "Query demo student math results",
+    "Query demo class results"
+  ],
+  "auth_mode": "token",
+  "developer": "纽塔科技（杭州）有限公司"
+}

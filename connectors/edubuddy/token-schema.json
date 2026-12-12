@@ -1,0 +1,11 @@
+{
+  "variables": [
+    {
+      "name": "NIUTA_API_TOKEN",
+      "label_zh": "访问令牌",
+      "required": true,
+      "secret": true,
+      "help_zh": "联系纽塔科技获取测试令牌"
+    }
+  ]
+}

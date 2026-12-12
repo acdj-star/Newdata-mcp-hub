@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>控制台 · Newdata MCP Hub</title>
+  <link rel="stylesheet" href="/admin/app.css">
+  <script src="/admin/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/admin"><span class="mark" aria-hidden="true">N</span><span>Newdata<small>MCP HUB</small></span></a>
+    <nav aria-label="控制台导航">
+      <a href="#overview">服务概览</a>
+      <a href="#tools">工具调试</a>
+    </nav>
+    <div class="mode"><span></span> 本地模拟环境</div>
+  </aside>
+  <main>
+    <header id="overview" class="page-header">
+      <div><h1>服务概览</h1><p>查看 MCP 服务状态，调试模拟学情工具。</p></div>
+      <button id="refresh" class="secondary" type="button">刷新状态</button>
+    </header>
+    <section class="metrics" aria-label="服务指标">
+      <article><h2>服务状态</h2><strong id="health" class="metric">检测中</strong><small>健康检查 /health</small></article>
+      <article><h2>已发现工具</h2><strong id="count" class="metric">—</strong><small>以 MCP 工具列表为准</small></article>
+      <article><h2>协议版本</h2><strong id="protocol" class="metric">—</strong><small>Streamable HTTP · /mcp</small></article>
+    </section>
+    <section class="panel connection" aria-labelledby="connection-title">
+      <div><h2 id="connection-title">服务连接</h2><p id="connection-status" role="status">请输入本地测试令牌。</p></div>
+      <form id="connect">
+        <label class="visually-hidden" for="token">测试令牌</label>
+        <input id="token" type="password" autocomplete="off" placeholder="输入测试令牌" required>
+        <button type="submit" id="connect-button">连接服务</button>
+        <button type="button" class="secondary" id="disconnect" hidden>断开</button>
+      </form>
+    </section>
+    <section id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="section-title">工具调试</h2>
+      <div class="workspace">
+        <section class="panel catalog" aria-labelledby="catalog-title">
+          <h3 id="catalog-title">工具列表</h3>
+          <p id="empty-tools">连接后加载已注册的工具。</p>
+          <ul id="tool-list"></ul>
+        </section>
+        <section class="panel execution" aria-labelledby="tool-title">
+          <h3 id="tool-title">调用详情</h3>
+          <p id="tool-description">从列表选择工具以查看参数和调用结果。</p>
+          <form id="call" hidden>
+            <div id="parameters"></div>
+            <button id="run" type="submit">运行工具</button>
+          </form>
+          <p id="call-status" role="status"></p>
+          <section id="result" aria-labelledby="result-title" hidden>
+            <h4 id="result-title">调用结果</h4>
+            <div id="visual"></div>
+            <details><summary>原始 JSON</summary><pre id="raw"></pre></details>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
